@@ -29,4 +29,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-}
+       public function scenarios()
+ {
+     return $this->hasMany(Scenario::class);
+ }
+
+        public function votes()
+ {
+     return $this->hasMany(Vote::class);
+ }
+
+        public function isAdmin(): bool
+ {
+    return $this->role === 'admin';
+ }
+ }
