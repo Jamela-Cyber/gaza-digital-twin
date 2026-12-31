@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -72,17 +73,22 @@ Route::post('/scenarios/{id}/vote', function ($id) {
 })->name('scenarios.vote');
 
 Route::get('/login', function () {
-    return "صفحة تسجيل الدخول";
-})->name('login');
+    return view('auth.login');
+})->middleware('guest')->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware(['guest', 'throttle:5,1']);
 
 Route::get('/register', function () {
-    return "صفحة إنشاء حساب";
-})->name('register');
+    return view('auth.register');
+})->middleware('guest')->name('register');
 
-Route::post('/logout', function () {
-    return redirect('/');
-})->name('logout');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['guest', 'throttle:5,1']);
 
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
+    
 Route::get('/admin/dashboard', function () {
     return "لوحة تحكم المشرف";
-})->name('admin.dashboard');
+})->middleware(['auth', 'admin'])->name('admin.dashboard');
