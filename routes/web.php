@@ -91,4 +91,4 @@ Route::post('/logout', [AuthController::class, 'logout'])
     
 Route::get('/admin/dashboard', function () {
     return "لوحة تحكم المشرف";
-})->middleware(['auth', 'admin'])->name('admin.dashboard');
+})->middleware(['auth', 'admin'])->name('admin.dashboard');  require __DIR__.'/admin.php';
