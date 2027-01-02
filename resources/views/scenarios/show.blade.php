@@ -83,6 +83,11 @@
 
 @section('content')
 <div class="container">
+    @if(session('success'))
+    <div style="background: #d4edda; color: #155724; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #c3e6cb;">
+        {{ session('success') }}
+    </div>
+    @endif
     <!-- رأس الصفحة وأزرار التصويت و PDF -->
     <div class="details-header">
         <div>

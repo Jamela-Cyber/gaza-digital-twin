@@ -13,7 +13,7 @@ class FacilitySeeder extends Seeder
             [
                 'name' => 'School',
                 'type' => 'education',
-                'icon' => 'school',
+                'icon' => '🏫',
                 'cost' => 50000,
                 'duration_months' => 6,
                 'capacity' => 300,
@@ -21,7 +21,7 @@ class FacilitySeeder extends Seeder
             [
                 'name' => 'Hospital',
                 'type' => 'health',
-                'icon' => 'hospital',
+                'icon' => '🏥',
                 'cost' => 150000,
                 'duration_months' => 12,
                 'capacity' => 500,
@@ -29,7 +29,7 @@ class FacilitySeeder extends Seeder
             [
                 'name' => 'Park',
                 'type' => 'green',
-                'icon' => 'tree',
+                'icon' => '🌳',
                 'cost' => 10000,
                 'duration_months' => 2,
                 'capacity' => 200,
@@ -37,7 +37,7 @@ class FacilitySeeder extends Seeder
             [
                 'name' => 'Residential Building',
                 'type' => 'housing',
-                'icon' => 'home',
+                'icon' => '🏠',
                 'cost' => 80000,
                 'duration_months' => 8,
                 'capacity' => 100,

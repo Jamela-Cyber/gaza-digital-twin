@@ -142,5 +142,31 @@
             <p>شارك مخططك ليصوّت له المجتمع، وحمّل تقريراً هندسياً ومالياً منسقاً بصيغة PDF لعرضه على الجهات المانحة.</p>
         </div>
     </div>
+    <div class="container" style="margin: 40px auto;">
+    <h2 style="text-align: center; margin-bottom: 25px; font-weight: 800;">
+        🏆 أعلى 3 سيناريوهات تصويتاً
+    </h2>
+
+    @if(isset($topScenarios) && $topScenarios->count() > 0)
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+            @foreach($topScenarios as $scenario)
+                <div style="background: #fff; padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-top: 4px solid #10b981;">
+                    <h3 style="margin-bottom: 8px; font-size: 18px;">{{ $scenario->title }}</h3>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 12px;">
+                        بواسطة: <strong>{{ $scenario->user->name ?? 'مخطط' }}</strong>
+                    </p>
+                    <p style="font-size: 14px; margin-bottom: 15px;">
+                        👍 عدد الأصوات: <strong>{{ $scenario->votes_count ?? 0 }}</strong>
+                    </p>
+                    <a href="{{ route('scenarios.show', $scenario->id) }}" class="btn btn-primary" style="display: inline-block; padding: 8px 16px; font-size: 13px;">
+                        عرض التفاصيل
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <p style="text-align: center; color: #64748b;">لا توجد سيناريوهات مضافة حالياً.</p>
+    @endif
+</div>
 </div>
 @endsection

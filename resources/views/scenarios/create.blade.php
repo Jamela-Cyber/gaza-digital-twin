@@ -41,6 +41,15 @@
     </div>
 
     <div class="alerts-container" id="alerts-box"></div>
+    @if($errors->any())
+    <div style="background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #fecaca;">
+        <ul style="margin: 0; padding-right: 20px;">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
     <div class="builder-layout">
         <div class="facilities-panel">
